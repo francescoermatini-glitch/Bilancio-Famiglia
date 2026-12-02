@@ -12,7 +12,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Configura Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "$ANDROID_HOME/cmdline-tools/16.0/bin" >> "$GITHUB_PATH"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
@@ -33,7 +34,7 @@ jobs:
           PYBUILD
       - name: Installa SDK Android 35
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - name: Compila
         run: |
           gradle assembleDebug
