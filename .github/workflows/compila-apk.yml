@@ -26,10 +26,12 @@ jobs:
           p=pathlib.Path('app/src/main/res/drawable/icon.png'); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADOElEQVR4nO3dvXHcVhSAUVKjHqgi1AgjugmaGaMtg5EzqQplakRFqAwHOyN5ONaP+WHfBehzQiZ4fPPxAgtgh9c393dX8FJvphfAsQmIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZG8nV7Ac18/fppewt69+/OP6SV8d31zfze9hqsr3fx3O8loFwGp58XGM5q/BlJPMb57wwGN//6vwOweTgaknq0M7uRYQOrZ1tR+zgSknldj/iKarYz8WQqIZCAg56/LWb+3JhCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIZHdfLHwdnr58njr06fHh6a8Pyw5nAm1vsJ6z0+PD6fFhzbEEtKWnL5/H6/lmTUMCes0WNCSgzexn9vzTpRsS0Db2Wc/ZRRsSEImASARE4kbigGc3+pbds7kEAS31r/eIzz88aEZOYev8/AnDyucPGxIQiYAW+Z0Bc8QhJCASAZEIiERAi/zOp/QjfpIXEImA1vn5gDni+LlyJ3qxcyUeZZAcuphnnMJIBEQiIBIBbeP0/nZ6CT900UdsAiIR0Gb2OYQu/YRfQFvaW0ML3g8R0Mb209Cat4vcSNze6f3t7PcMV76YJqCLGJxDi/+Ps1MYiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiGQho8RtP/yvr99YEIpkJyBC6hJFdNYFIxgIyhLY1tZ+TE0hDWxncyeFTmIa62T2cvwbSUDG+e9c393ezK/jm68dP00s4kvF0znYU0JmMfmkn6ZztLiCOZf4aiEMTEImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREMnfshh6xNwvxcQAAAAASUVORK5CYII='))
           PYBUILD
       - name: Configura Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
       - name: Compila
         run: |
-          sdkmanager "platforms;android-35"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"
           gradle assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk Bilancio_Famiglia.apk
       - uses: actions/upload-artifact@v4
